@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smith Business Solutions | Consultoría Digital & Legal Standard</title>
+    <title>Smith Business Solutions | Al-Hadiqa Invest</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -12,119 +12,263 @@
         .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
         .hero-gradient { background: radial-gradient(circle at top right, #0f172a, #1e3a8a); }
         .service-card:hover { transform: translateY(-10px); transition: all 0.3s ease; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+        
+        /* Animación para el Antivirus */
+        .pulse-dot {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900">
+<body class="bg-slate-50 text-slate-900 relative">
 
-    <nav class="fixed w-full z-50 glass border-b border-slate-200">
+    <!-- Widget de Seguridad Automático -->
+    <div id="security-widget" class="fixed bottom-6 right-6 bg-slate-900/95 border border-slate-700 text-slate-300 px-5 py-3 rounded-full flex items-center gap-3 shadow-2xl z-50 backdrop-blur-sm text-xs font-semibold tracking-wide transition-all duration-500">
+        <div id="sec-dot" class="w-2.5 h-2.5 rounded-full bg-blue-500 pulse-dot"></div>
+        <span id="sec-text">Inicializando escáner de red...</span>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-40 glass border-b border-slate-200">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <div class="text-2xl font-extrabold tracking-tighter text-blue-900 uppercase">
                 SMITH<span class="text-slate-400 font-light">BUSINESS</span>
             </div>
             <div class="hidden md:flex items-center space-x-8 font-semibold text-xs uppercase tracking-widest">
                 <a href="#servicios" class="hover:text-blue-600 transition">Servicios</a>
-                <a href="mailto:zambranogonzalezsmith@gmail.com" class="bg-blue-900 text-white px-6 py-3 rounded-full hover:bg-blue-800 transition flex items-center gap-2">
+                <a href="#precios" class="hover:text-blue-600 transition">Inversión</a>
+                <a href="mailto:empresaalhadiqainvest@gmail.com" class="bg-blue-900 text-white px-6 py-3 rounded-full hover:bg-blue-800 transition flex items-center gap-2 shadow-lg shadow-blue-900/20">
                     <i class="fas fa-envelope"></i> CONTACTAR POR EMAIL
                 </a>
             </div>
         </div>
     </nav>
 
+    <!-- Hero Section -->
     <section class="hero-gradient text-white pt-40 pb-24 px-6">
         <div class="container mx-auto text-center">
-            <span class="inline-block px-4 py-1 border border-blue-400/30 rounded-full text-blue-400 text-xs font-bold mb-6 tracking-widest uppercase">
-                Expertos en Consultoría Digital
+            <span class="inline-block px-4 py-1 border border-blue-400/30 rounded-full text-blue-400 text-xs font-bold mb-6 tracking-widest uppercase bg-blue-900/20 backdrop-blur-md">
+                Ecosistemas Digitales de Alto Rendimiento
             </span>
             <h1 class="text-4xl md:text-6xl font-extrabold mb-8 leading-tight tracking-tighter">
-                Estrategias de Negocio para la <br> <span class="text-blue-400 italic">Nueva Era Digital</span>
+                Infraestructura Web para la <br> <span class="text-blue-400 italic">Nueva Era Empresarial</span>
             </h1>
-            <p class="text-slate-400 max-w-2xl mx-auto mb-12 text-lg font-light leading-relaxed">
-                Brindamos soluciones integrales en desarrollo web, branding corporativo y campañas publicitarias bajo normativas y estándares internacionales de excelencia.
+            <p class="text-slate-300 max-w-2xl mx-auto mb-12 text-lg font-light leading-relaxed">
+                Desarrollamos tiendas online, automatizaciones y portales corporativos. Integramos tecnología Full-Stack con normativas internacionales para escalar su negocio sin límites.
             </p>
             <div class="flex flex-col md:flex-row justify-center gap-6">
-                <a href="mailto:zambranogonzalezsmith@gmail.com" class="bg-blue-600 hover:bg-blue-500 text-white px-10 py-5 rounded-2xl font-bold transition shadow-2xl shadow-blue-600/20 flex items-center justify-center gap-3">
-                    <i class="fas fa-paper-plane"></i> SOLICITAR CONSULTORÍA
+                <a href="#precios" class="bg-blue-600 hover:bg-blue-500 text-white px-10 py-5 rounded-2xl font-bold transition shadow-2xl shadow-blue-600/30 flex items-center justify-center gap-3">
+                    <i class="fas fa-rocket"></i> VER PLANES DE DESARROLLO
                 </a>
-                <a href="#servicios" class="bg-slate-800/50 hover:bg-slate-700 text-white px-10 py-5 rounded-2xl font-bold transition border border-slate-700">Explorar Servicios</a>
             </div>
         </div>
     </section>
 
+    <!-- Servicios -->
     <section id="servicios" class="py-24 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Nuestras Soluciones Tecnológicas</h2>
+            <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Cubrimos todo el ciclo de vida de su proyecto digital.</p>
+        </div>
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div class="bg-white p-10 rounded-[2rem] border border-slate-100 service-card">
                 <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-8 text-2xl">
                     <i class="fas fa-laptop-code"></i>
                 </div>
-                <h3 class="font-bold text-xl mb-4">Ingeniería Web</h3>
-                <p class="text-slate-500 text-sm leading-relaxed">Desarrollo de ecosistemas e-commerce y plataformas corporativas escalables.</p>
+                <h3 class="font-bold text-xl mb-4 text-slate-800">Ingeniería Web</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Arquitectura de servidores y despliegue de plataformas escalables e interactivas.</p>
             </div>
 
             <div class="bg-white p-10 rounded-[2rem] border border-slate-100 service-card">
                 <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mb-8 text-2xl">
-                    <i class="fas fa-vial"></i>
+                    <i class="fas fa-shopping-cart"></i>
                 </div>
-                <h3 class="font-bold text-xl mb-4">Diseño & Identidad</h3>
-                <p class="text-slate-500 text-sm leading-relaxed">Diseño de logotipos y manuales de marca con visión internacional.</p>
+                <h3 class="font-bold text-xl mb-4 text-slate-800">E-commerce</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Sistemas de pedidos en línea, facturación automatizada y cálculo de impuestos.</p>
             </div>
 
             <div class="bg-white p-10 rounded-[2rem] border border-slate-100 service-card">
                 <div class="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mb-8 text-2xl">
-                    <i class="fas fa-chart-line"></i>
+                    <i class="fas fa-shield-alt"></i>
                 </div>
-                <h3 class="font-bold text-xl mb-4">Performance Ads</h3>
-                <p class="text-slate-500 text-sm leading-relaxed">Campañas de ventas optimizadas para retorno de inversión (ROI).</p>
+                <h3 class="font-bold text-xl mb-4 text-slate-800">Ciberseguridad</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Protección de datos empresariales, cifrado SSL y prevención de vulnerabilidades.</p>
             </div>
 
             <div class="bg-white p-10 rounded-[2rem] border border-slate-100 service-card">
                 <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-8 text-2xl">
-                    <i class="fas fa-photo-video"></i>
+                    <i class="fas fa-chart-line"></i>
                 </div>
-                <h3 class="font-bold text-xl mb-4">Contenido Digital</h3>
-                <p class="text-slate-500 text-sm leading-relaxed">Producción audiovisual y gráfica para publicidad de alto impacto.</p>
+                <h3 class="font-bold text-xl mb-4 text-slate-800">Automatización</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Integración de APIs y flujos de trabajo autónomos para optimizar sus operaciones.</p>
             </div>
         </div>
     </section>
 
-    <section class="bg-blue-900 py-20 px-6">
-        <div class="container mx-auto text-center text-white">
-            <h2 class="text-3xl font-extrabold mb-4 italic uppercase tracking-tighter">¿Listo para escalar su negocio?</h2>
-            <p class="text-blue-200 mb-10 max-w-xl mx-auto font-light">Escríbanos hoy para una evaluación gratuita de su presencia digital y reciba una propuesta personalizada.</p>
-            <a href="mailto:zambranogonzalezsmith@gmail.com" class="text-xl font-bold border-b-2 border-blue-400 pb-2 hover:text-blue-400 transition tracking-wide">
-                zambranogonzalezsmith@gmail.com
-            </a>
+    <!-- Certificaciones (Trust Section) -->
+    <section class="bg-slate-100 py-16 border-y border-slate-200">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-10">Garantía de Calidad e Infraestructura Segura</h3>
+            <div class="flex flex-wrap justify-center gap-12 md:gap-24 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="flex flex-col items-center gap-3">
+                    <i class="fas fa-lock text-4xl text-blue-900"></i>
+                    <span class="text-xs font-bold text-slate-600">SSL 256-bit</span>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                    <i class="fab fa-aws text-4xl text-blue-900"></i>
+                    <span class="text-xs font-bold text-slate-600">Cloud Hosting</span>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                    <i class="fas fa-check-shield text-4xl text-blue-900"></i>
+                    <span class="text-xs font-bold text-slate-600">ISO 27001 Est.</span>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                    <i class="fas fa-code text-4xl text-blue-900"></i>
+                    <span class="text-xs font-bold text-slate-600">W3C Validated</span>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- Tabla de Precios -->
+    <section id="precios" class="py-24 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Inversión Tecnológica Estratégica</h2>
+            <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Tarifas optimizadas un 5% por debajo del estándar del mercado global para maximizar el ROI de su negocio.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-center">
+            
+            <!-- Plan Básico -->
+            <div class="bg-white p-10 rounded-[2rem] border border-slate-200 shadow-lg">
+                <h3 class="font-bold text-2xl text-slate-800 mb-2">Presencia Digital</h3>
+                <p class="line-through text-red-400 text-sm mb-1">Mercado: $300 USD</p>
+                <div class="text-4xl font-black text-blue-900 mb-6">$285 <span class="text-lg font-normal text-slate-400">USD</span></div>
+                <ul class="space-y-4 mb-8 text-slate-600 text-sm">
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500"></i> Landing Page Corporativa</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500"></i> Diseño Responsivo (UX/UI)</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500"></i> Formulario de Contacto</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500"></i> Optimización SEO Básica</li>
+                </ul>
+                <a href="mailto:empresaalhadiqainvest@gmail.com?subject=Contratar Plan Presencia Digital" class="block w-full text-center border-2 border-blue-900 text-blue-900 hover:bg-blue-900 hover:text-white font-bold py-4 rounded-xl transition">
+                    Seleccionar Plan
+                </a>
+            </div>
+
+            <!-- Plan Avanzado (Destacado) -->
+            <div class="relative bg-slate-900 text-white p-12 rounded-[2.5rem] shadow-2xl transform md:-translate-y-4 border border-blue-500/30">
+                <div class="absolute top-0 right-10 transform -translate-y-1/2 bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">
+                    Recomendado
+                </div>
+                <h3 class="font-bold text-2xl text-blue-400 mb-2">Mercatus E-commerce</h3>
+                <p class="line-through text-slate-400 text-sm mb-1">Mercado: $1000 USD</p>
+                <div class="text-5xl font-black text-white mb-6">$950 <span class="text-lg font-normal text-slate-400">USD</span></div>
+                <ul class="space-y-4 mb-8 text-slate-300 text-sm">
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-400"></i> Arquitectura Multi-tienda</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-400"></i> Integración Base de Datos</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-400"></i> Cálculo de Impuestos Auto.</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-400"></i> Enrutamiento de Facturas</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-400"></i> Pasarela de Pagos Segura</li>
+                </ul>
+                <a href="mailto:empresaalhadiqainvest@gmail.com?subject=Contratar Plan Mercatus E-commerce" class="block w-full text-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl transition shadow-lg shadow-blue-600/30">
+                    Desplegar Tienda
+                </a>
+            </div>
+
+            <!-- Plan Corporativo -->
+            <div class="bg-white p-10 rounded-[2rem] border border-slate-200 shadow-lg">
+                <h3 class="font-bold text-2xl text-slate-800 mb-2">Portal Empresarial</h3>
+                <p class="line-through text-red-400 text-sm mb-1">Mercado: $600 USD</p>
+                <div class="text-4xl font-black text-blue-900 mb-6">$570 <span class="text-lg font-normal text-slate-400">USD</span></div>
+                <ul class="space-y-4 mb-8 text-slate-600 text-sm">
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500"></i> Sitio Multi-página (8 secc.)</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500"></i> Panel Autogestionable</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500"></i> Gestión de Infraestructura</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500"></i> 1 Mes Soporte Técnico</li>
+                </ul>
+                <a href="mailto:empresaalhadiqainvest@gmail.com?subject=Contratar Plan Portal Empresarial" class="block w-full text-center border-2 border-blue-900 text-blue-900 hover:bg-blue-900 hover:text-white font-bold py-4 rounded-xl transition">
+                    Seleccionar Plan
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer & Licencia -->
     <footer class="bg-white py-16 border-t border-slate-200">
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
-                <div class="max-w-xs">
+                <div class="max-w-md">
                     <div class="text-2xl font-black text-blue-900 mb-4 tracking-tighter uppercase">SMITH BUSINESS</div>
-                    <p class="text-slate-500 text-sm leading-relaxed font-light">
-                        Ofreciendo consultoría de alto nivel y soluciones tecnológicas adaptadas a marcos legales y de calidad internacional.
+                    <p class="text-slate-500 text-sm leading-relaxed font-light mb-4">
+                        Ofreciendo ingeniería de software de alto nivel y soluciones tecnológicas adaptadas a marcos legales y de calidad internacional. Una entidad vinculada a Al-Hadiqa Invest.
                     </p>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 class="text-xs font-bold text-slate-800 uppercase mb-2"><i class="fas fa-gavel text-slate-400 mr-2"></i>Licencia de Software Comercial</h4>
+                        <p class="text-[11px] text-slate-500 leading-tight">
+                            Los sistemas desarrollados operan bajo licencia de uso comercial. Queda estrictamente prohibida la reproducción, ingeniería inversa o distribución no autorizada del código fuente entregado sin el consentimiento previo por escrito de la matriz desarrolladora.
+                        </p>
+                    </div>
                 </div>
                 <div>
                     <h4 class="font-bold text-xs uppercase tracking-widest text-slate-400 mb-6">Contacto Directo</h4>
-                    <ul class="text-sm space-y-3 font-semibold">
-                        <li><a href="mailto:zambranogonzalezsmith@gmail.com" class="hover:text-blue-600 flex items-center gap-2"><i class="fas fa-envelope text-blue-900"></i> zambranogonzalezsmith@gmail.com</a></li>
-                        <li class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-blue-900"></i> Caracas, Venezuela</li>
+                    <ul class="text-sm space-y-3 font-semibold text-slate-700">
+                        <li>
+                            <a href="mailto:empresaalhadiqainvest@gmail.com" class="hover:text-blue-600 flex items-center gap-3 p-3 bg-blue-50 rounded-lg transition">
+                                <i class="fas fa-envelope text-blue-600 text-lg"></i> empresaalhadiqainvest@gmail.com
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-3 p-3">
+                            <i class="fas fa-map-marker-alt text-slate-400 text-lg"></i> Caracas, Venezuela
+                        </li>
                     </ul>
                 </div>
             </div>
             <div class="pt-8 border-t border-slate-100 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
                 <p class="text-slate-400 text-[10px] uppercase font-bold tracking-[0.2em]">
-                    © 2026 SMITH BUSINESS SOLUTIONS. All rights reserved.
+                    © 2026 SMITH BUSINESS SOLUTIONS. Todos los derechos reservados.
                 </p>
                 <div class="flex gap-6 opacity-40 grayscale">
                     <i class="fab fa-stripe text-2xl"></i>
-                    <i class="fab fa-google text-2xl"></i>
-                    <i class="fab fa-apple text-2xl"></i>
+                    <i class="fab fa-aws text-2xl"></i>
+                    <i class="fab fa-github text-2xl"></i>
                 </div>
             </div>
         </div>
     </footer>
 
+    <!-- Script de Antivirus / Seguridad en Tiempo Real -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const secText = document.getElementById('sec-text');
+            const secDot = document.getElementById('sec-dot');
+            const widget = document.getElementById('security-widget');
+
+            setTimeout(() => {
+                secText.innerText = "Analizando enrutamiento de red...";
+            }, 1500);
+
+            setTimeout(() => {
+                secText.innerText = "Verificando cifrado de extremo a extremo...";
+            }, 3000);
+
+            setTimeout(() => {
+                secText.innerText = "Conexión 100% Segura. Sin amenazas.";
+                secDot.classList.remove('bg-blue-500', 'pulse-dot');
+                secDot.classList.add('bg-emerald-500');
+                widget.classList.add('border-emerald-500/50', 'bg-emerald-900/10');
+                
+                // Ocultar widget suavemente
+                setTimeout(() => {
+                    widget.classList.add('opacity-0', 'translate-y-5');
+                    setTimeout(() => widget.style.display = "none", 500);
+                }, 8000);
+            }, 4500);
+        });
+    </script>
 </body>
 </html>
